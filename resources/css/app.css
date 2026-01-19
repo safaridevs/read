@@ -1,11 +1,191 @@
-@import 'tailwindcss';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+:root {
+  --sky: #8fd3ff;
+  --sun: #ffd66e;
+  --mint: #7ff2c9;
+  --berry: #ff8aa5;
+  --night: #2d2a4a;
+  --ink: #1f2937;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+body.kid-body {
+  font-family: "Fredoka", "Lexend", "Trebuchet MS", "Comic Sans MS", cursive;
+  color: var(--ink);
+  background: #f8fafc;
+}
+
+.kid-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 110, 0.45), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(143, 211, 255, 0.55), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(127, 242, 201, 0.4), transparent 50%),
+    #f9f7ff;
+}
+
+.kid-nav {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 2px solid rgba(143, 211, 255, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.kid-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--night);
+  text-decoration: none;
+}
+
+.kid-brand-badge {
+  background: var(--night);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.kid-brand-text {
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.kid-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #4b5563;
+  transition: all 0.2s ease;
+}
+
+.kid-nav-link:hover {
+  background: rgba(143, 211, 255, 0.2);
+  color: #1f2937;
+}
+
+.kid-nav-link-active {
+  background: rgba(255, 214, 110, 0.4);
+  color: #1f2937;
+}
+
+.kid-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid rgba(143, 211, 255, 0.5);
+  color: #374151;
+  font-weight: 600;
+}
+
+.kid-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 12px;
+  color: #4b5563;
+  border: 2px solid rgba(143, 211, 255, 0.5);
+  background: #fff;
+}
+
+.kid-card {
+  background: #fff;
+  border-radius: 24px;
+  border: 2px solid rgba(143, 211, 255, 0.35);
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+  animation: kid-pop 0.45s ease both;
+}
+
+.kid-card-soft {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  border: 2px dashed rgba(255, 138, 165, 0.5);
+  animation: kid-pop 0.45s ease both;
+}
+
+.kid-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(127, 242, 201, 0.4);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.kid-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--night);
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 12px 25px rgba(45, 42, 74, 0.2);
+}
+
+.kid-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(45, 42, 74, 0.3);
+}
+
+.kid-button-secondary {
+  background: #fff;
+  color: var(--night);
+  border: 2px solid rgba(45, 42, 74, 0.2);
+  box-shadow: none;
+}
+
+.kid-input,
+.kid-textarea,
+.kid-select {
+  width: 100%;
+  border-radius: 14px;
+  border: 2px solid rgba(143, 211, 255, 0.4);
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.kid-input:focus,
+.kid-textarea:focus,
+.kid-select:focus {
+  outline: none;
+  border-color: rgba(255, 214, 110, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 214, 110, 0.3);
+}
+
+.kid-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--night);
+}
+
+.kid-subtitle {
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+@keyframes kid-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
