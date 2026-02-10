@@ -2,15 +2,15 @@
     <div class="py-10">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             @if (session('status'))
-                <div class="kid-card-soft p-4 text-sm font-semibold text-emerald-700">
+                <div class="kid-card-soft fair-soft p-4 text-sm font-semibold text-emerald-700">
                     {{ session('status') }}
                 </div>
             @endif
 
-            <section class="kid-card p-6">
+            <section class="kid-card fair-card p-6">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                        <p class="kid-badge">{{ $readingLog->log_date?->format('M d, Y') }}</p>
+                        <p class="kid-badge fair-pill">{{ $readingLog->log_date?->format('M d, Y') }}</p>
                         <h1 class="kid-section-title mt-3">{{ $readingLog->book?->title }}</h1>
                         <p class="kid-subtitle mt-1">by {{ $readingLog->book?->author }}</p>
                         <p class="text-sm text-gray-500 mt-2">
@@ -30,12 +30,12 @@
             </section>
 
             <section class="grid gap-4 md:grid-cols-3">
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <p class="text-xs uppercase tracking-wide text-gray-500">Current streak</p>
                     <p class="mt-2 text-2xl font-bold text-gray-900">{{ $stats['streak'] }} day{{ $stats['streak'] === 1 ? '' : 's' }}</p>
                     <p class="mt-1 text-sm text-gray-600">Log today to keep the chain alive.</p>
                 </div>
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <p class="text-xs uppercase tracking-wide text-gray-500">This week</p>
                     <p class="mt-2 text-xl font-bold text-gray-900">
                         {{ $stats['weekly_pages'] ?: 0 }} pages
@@ -45,7 +45,7 @@
                         {{ $stats['favorite_mood'] ? 'Mood of the week: ' . $stats['favorite_mood'] : 'Try a mood next time.' }}
                     </p>
                 </div>
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <p class="text-xs uppercase tracking-wide text-gray-500">All time</p>
                     <p class="mt-2 text-xl font-bold text-gray-900">
                         {{ $stats['total_pages'] ?: 0 }} pages
@@ -57,7 +57,7 @@
                 </div>
             </section>
 
-            <section class="kid-card p-6 space-y-4">
+            <section class="kid-card fair-card p-6 space-y-4">
                 <div>
                     <h2 class="text-lg font-semibold text-gray-800">Summary</h2>
                     <p class="mt-2 text-sm text-gray-600">{{ $readingLog->summary ?: 'No summary yet.' }}</p>

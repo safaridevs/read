@@ -6,7 +6,7 @@
                 <p class="kid-subtitle">Update your book details.</p>
             </div>
 
-            <form class="kid-card p-6" method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data">
+            <form class="kid-card fair-card p-6" method="POST" action="{{ route('books.update', $book) }}" enctype="multipart/form-data">
                 @csrf
                 @method('PUT')
                 @include('books._form', ['book' => $book])

@@ -10,7 +10,59 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --scarlet: #e21c2a;
+                --cream: #fff6e3;
+                --paper: #fffaf0;
+                --ink: #1f1f1f;
+            }
+
+            body.kid-body {
+                font-family: "Nunito", sans-serif;
+                color: var(--ink);
+                background: radial-gradient(circle at top, #fffbe9, var(--cream) 55%, #ffe7c2 100%);
+            }
+
+            .kid-section-title,
+            .kid-brand-text {
+                font-family: "Bangers", cursive;
+                letter-spacing: 0.05em;
+            }
+
+            .fair-card {
+                border: 2px solid var(--ink);
+                border-radius: 20px;
+                background: var(--paper);
+                box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.08);
+            }
+
+            .fair-soft {
+                background: #fff;
+                border-radius: 16px;
+                border: 1px solid rgba(0, 0, 0, 0.08);
+            }
+
+            .fair-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 6px 14px;
+                border-radius: 999px;
+                background: var(--sun);
+                color: var(--ink);
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                font-size: 0.75rem;
+            }
+
+            .fair-link {
+                color: var(--scarlet);
+            }
+        </style>
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])

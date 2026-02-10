@@ -6,7 +6,7 @@
                 <p class="kid-subtitle">Update today's notes and story details.</p>
             </div>
 
-            <form class="kid-card p-6" method="POST" action="{{ route('reading-logs.update', $readingLog) }}">
+            <form class="kid-card fair-card p-6" method="POST" action="{{ route('reading-logs.update', $readingLog) }}">
                 @csrf
                 @method('PUT')
                 @include('reading-logs._form', ['readingLog' => $readingLog, 'selectedBookId' => null])

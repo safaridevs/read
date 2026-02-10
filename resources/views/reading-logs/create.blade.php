@@ -14,7 +14,7 @@
                     </div>
                 </div>
             @else
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                             <p class="text-sm font-semibold text-gray-800">Quick log today</p>
@@ -25,7 +25,7 @@
                         </a>
                     </div>
                 </div>
-                <form class="kid-card p-6" method="POST" action="{{ route('reading-logs.store') }}">
+                <form class="kid-card fair-card p-6" method="POST" action="{{ route('reading-logs.store') }}">
                     @csrf
                     @include('reading-logs._form', [
                         'readingLog' => null,

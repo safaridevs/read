@@ -10,18 +10,18 @@
             </div>
 
             @if (session('status'))
-                <div class="kid-card-soft p-4 text-sm font-semibold text-emerald-700">
+                <div class="kid-card-soft fair-soft p-4 text-sm font-semibold text-emerald-700">
                     {{ session('status') }}
                 </div>
             @endif
 
             <div class="grid gap-6 md:grid-cols-2">
                 @forelse ($books as $book)
-                    <div class="kid-card p-6">
+                    <div class="kid-card fair-card p-6">
                         <div class="flex items-start justify-between">
                             <div class="flex items-center gap-4">
                                 @if ($book->cover_path)
-                                    <img class="h-20 w-16 object-cover rounded-xl border-2 border-sky-200" src="{{ asset('storage/' . $book->cover_path) }}" alt="Cover for {{ $book->title }}">
+                                    <img class="h-20 w-16 object-cover rounded-xl border-2 border-amber-200" src="{{ asset('storage/' . $book->cover_path) }}" alt="Cover for {{ $book->title }}">
                                 @endif
                                 <div>
                                 <h2 class="text-xl font-bold text-gray-900">{{ $book->title }}</h2>
@@ -29,7 +29,7 @@
                                 </div>
                             </div>
                             @if ($book->cover_color)
-                                <span class="kid-badge">{{ $book->cover_color }}</span>
+                                <span class="kid-badge fair-pill">{{ $book->cover_color }}</span>
                             @endif
                         </div>
                         <p class="mt-4 text-sm text-gray-600">{{ $book->summary ?: 'Add a short summary for this book.' }}</p>
@@ -40,10 +40,11 @@
                         <div class="mt-5 flex flex-wrap gap-3">
                             <a class="kid-button kid-button-secondary" href="{{ route('books.show', $book) }}">View</a>
                             <a class="kid-button kid-button-secondary" href="{{ route('books.logs.create', $book) }}">Add Log</a>
+                            <a class="kid-button kid-button-secondary" href="{{ route('shares.create', $book) }}">Share</a>
                         </div>
                     </div>
                 @empty
-                    <div class="kid-card p-6">
+                    <div class="kid-card fair-card p-6">
                         <p class="text-sm text-gray-600">No books yet. Add your first book to start tracking reading.</p>
                     </div>
                 @endforelse

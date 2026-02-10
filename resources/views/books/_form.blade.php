@@ -1,5 +1,5 @@
 @if ($errors->any())
-    <div class="kid-card-soft p-4 mb-6">
+    <div class="kid-card-soft fair-soft p-4 mb-6">
         <p class="font-semibold text-rose-600">Please fix the fields below.</p>
         <ul class="mt-2 text-sm text-rose-600">
             @foreach ($errors->all() as $error)
@@ -49,7 +49,7 @@
         <p class="mt-2 text-xs text-gray-500">You can take a photo with the camera or pick one from the device.</p>
         @if (!empty($book?->cover_path))
             <div class="mt-3">
-                <img class="h-40 w-32 object-cover rounded-2xl border-2 border-sky-200" src="{{ asset('storage/' . $book->cover_path) }}" alt="Book cover">
+                <img class="h-40 w-32 object-cover rounded-2xl border-2 border-amber-200" src="{{ asset('storage/' . $book->cover_path) }}" alt="Book cover">
             </div>
         @endif
     </div>

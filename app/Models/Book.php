@@ -33,4 +33,9 @@ class Book extends Model
     {
         return $this->hasMany(ReadingLog::class);
     }
+
+    public function shares(): HasMany
+    {
+        return $this->hasMany(BookShare::class);
+    }
 }

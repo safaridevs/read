@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\BookShareController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReadingLogController;
 use App\Models\Book;
@@ -39,10 +40,18 @@ Route::get('/dashboard', function (Request $request) {
     return view('dashboard', compact('recentLogs', 'books', 'stats'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('books', BookController::class);
     Route::resource('reading-logs', ReadingLogController::class);
     Route::get('books/{book}/logs/create', [ReadingLogController::class, 'create'])->name('books.logs.create');
+    Route::get('shares', [BookShareController::class, 'index'])->name('shares.index');
+    Route::get('books/{book}/share', [BookShareController::class, 'create'])->name('shares.create');
+    Route::post('books/{book}/share', [BookShareController::class, 'store'])->name('shares.store');
+    Route::get('shares/{bookShare}', [BookShareController::class, 'show'])->name('shares.show');
+    Route::post('shares/{bookShare}/accept', [BookShareController::class, 'accept'])->name('shares.accept');
+    Route::post('shares/{bookShare}/decline', [BookShareController::class, 'decline'])->name('shares.decline');
+    Route::post('shares/{bookShare}/messages', [BookShareController::class, 'storeMessage'])->name('shares.messages.store');
+    Route::post('shares/{bookShare}/characters', [BookShareController::class, 'storeCharacter'])->name('shares.characters.store');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

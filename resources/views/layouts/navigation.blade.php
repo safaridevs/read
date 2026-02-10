@@ -1,4 +1,58 @@
-<nav x-data="{ open: false }" class="kid-nav">
+<style>
+    .fair-nav-shell {
+        --scarlet: #e21c2a;
+        --sun: #f4c21b;
+        --ink: #1f1f1f;
+        background: var(--scarlet);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 60;
+    }
+
+    .fair-nav-shell .kid-brand-badge {
+        background: #fff;
+        color: var(--scarlet);
+        border: 2px solid #fff;
+    }
+
+    .fair-nav-shell .kid-brand-text {
+        color: #fff;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .fair-nav-shell .kid-nav-link {
+        color: #fff;
+        opacity: 0.9;
+        padding: 0 0.75rem;
+        border-radius: 999px;
+    }
+
+    .fair-nav-shell .kid-nav-link-active {
+        background: var(--sun);
+        color: var(--ink);
+        opacity: 1;
+    }
+
+    .fair-nav-shell .kid-menu-button {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        border-radius: 999px;
+        padding: 0.5rem 0.9rem;
+    }
+
+    .fair-nav-shell .kid-menu-toggle {
+        color: #fff;
+    }
+
+    .fair-nav-shell .mobile-panel {
+        background: #fff;
+        border-top: 2px solid rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+<nav x-data="{ open: false }" class="kid-nav fair-nav-shell">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -21,6 +75,9 @@
                     </x-nav-link>
                     <x-nav-link :href="route('reading-logs.index')" :active="request()->routeIs('reading-logs.*')">
                         {{ __('Reading Logs') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('shares.index')" :active="request()->routeIs('shares.*')">
+                        {{ __('Shares') }}
                     </x-nav-link>
                 </div>
             </div>
@@ -72,7 +129,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden mobile-panel">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
@@ -82,6 +139,9 @@
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('reading-logs.index')" :active="request()->routeIs('reading-logs.*')">
                 {{ __('Reading Logs') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('shares.index')" :active="request()->routeIs('shares.*')">
+                {{ __('Shares') }}
             </x-responsive-nav-link>
         </div>
 

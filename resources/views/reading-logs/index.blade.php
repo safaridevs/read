@@ -10,18 +10,18 @@
             </div>
 
             @if (session('status'))
-                <div class="kid-card-soft p-4 text-sm font-semibold text-emerald-700">
+                <div class="kid-card-soft fair-soft p-4 text-sm font-semibold text-emerald-700">
                     {{ session('status') }}
                 </div>
             @endif
 
             <div class="grid gap-4 md:grid-cols-3">
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <p class="text-xs uppercase tracking-wide text-gray-500">Current streak</p>
                     <p class="mt-2 text-2xl font-bold text-gray-900">{{ $stats['streak'] }} day{{ $stats['streak'] === 1 ? '' : 's' }}</p>
                     <p class="mt-1 text-sm text-gray-600">Keep it going with a log today.</p>
                 </div>
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <p class="text-xs uppercase tracking-wide text-gray-500">This week</p>
                     <p class="mt-2 text-xl font-bold text-gray-900">
                         {{ $stats['weekly_pages'] ?: 0 }} pages
@@ -31,7 +31,7 @@
                         {{ $stats['favorite_mood'] ? 'Mood of the week: ' . $stats['favorite_mood'] : 'Add a mood to personalize your stats.' }}
                     </p>
                 </div>
-                <div class="kid-card-soft p-5">
+                <div class="kid-card-soft fair-soft p-5">
                     <p class="text-xs uppercase tracking-wide text-gray-500">All time</p>
                     <p class="mt-2 text-xl font-bold text-gray-900">
                         {{ $stats['total_pages'] ?: 0 }} pages
@@ -45,7 +45,7 @@
 
             <div class="grid gap-6 md:grid-cols-2">
                 @forelse ($logs as $log)
-                    <div class="kid-card p-6">
+                    <div class="kid-card fair-card p-6">
                         <div class="flex items-start justify-between">
                             <div>
                                 <p class="text-sm text-gray-500">{{ $log->log_date?->format('M d, Y') }}</p>
@@ -54,10 +54,10 @@
                             </div>
                             <div class="flex flex-col items-end gap-2">
                                 @if (in_array($log->log_date?->toDateString(), $stats['streak_dates'] ?? [], true))
-                                    <span class="kid-badge">Streak day</span>
+                                    <span class="kid-badge fair-pill">Streak day</span>
                                 @endif
                                 @if ($log->mood)
-                                    <span class="kid-badge">{{ $log->mood }}</span>
+                                    <span class="kid-badge fair-pill">{{ $log->mood }}</span>
                                 @endif
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="kid-card p-6">
+                    <div class="kid-card fair-card p-6">
                         <p class="text-sm text-gray-600">No logs yet. Start your first daily reading log.</p>
                     </div>
                 @endforelse

@@ -58,7 +58,7 @@ class BookController extends Controller
 
         $book->load(['readingLogs' => function ($query) {
             $query->latest('log_date');
-        }]);
+        }])->loadCount('shares');
 
         return view('books.show', compact('book'));
     }

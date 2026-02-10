@@ -1,5 +1,5 @@
 @if ($errors->any())
-    <div class="kid-card-soft p-4 mb-6">
+    <div class="kid-card-soft fair-soft p-4 mb-6">
         <p class="font-semibold text-rose-600">Please fix the fields below.</p>
         <ul class="mt-2 text-sm text-rose-600">
             @foreach ($errors->all() as $error)

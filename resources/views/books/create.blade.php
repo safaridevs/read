@@ -6,7 +6,7 @@
                 <p class="kid-subtitle">Capture the book details before the adventure begins.</p>
             </div>
 
-            <form class="kid-card p-6" method="POST" action="{{ route('books.store') }}" enctype="multipart/form-data">
+            <form class="kid-card fair-card p-6" method="POST" action="{{ route('books.store') }}" enctype="multipart/form-data">
                 @csrf
                 @include('books._form', ['book' => null])
                 <div class="mt-6 flex flex-wrap gap-3">
