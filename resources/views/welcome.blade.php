@@ -151,9 +151,52 @@
                 color: #fff;
             }
 
+            .topbar-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+
+            .topbar-actions {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
             @media (max-width: 768px) {
+                .topbar-inner {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
                 .fair-nav {
-                    display: none;
+                    width: 100%;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                    order: 3;
+                }
+
+                .fair-nav a {
+                    display: inline-flex;
+                    align-items: center;
+                    padding: 6px 10px;
+                    border-radius: 999px;
+                    background: rgba(255, 255, 255, 0.18);
+                }
+
+                .topbar-actions {
+                    width: 100%;
+                }
+
+                .topbar-actions .cta-button {
+                    flex: 1 1 140px;
+                }
+
+                .hero-banner .cta-button {
+                    width: 100%;
                 }
 
                 .hero-callout {
@@ -165,7 +208,7 @@
     <body>
         <div class="min-h-screen">
             <div class="fair-topbar">
-                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+                <div class="topbar-inner max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
                     <div class="flex items-center gap-3">
                         <span class="fair-brand">Reading Quest</span>
                         <span class="hero-pill">Book Fair Week</span>
@@ -176,7 +219,7 @@
                         <a href="#stories">Stories</a>
                     </nav>
                     @if (Route::has('login'))
-                        <div class="flex items-center gap-3">
+                        <div class="topbar-actions">
                             @auth
                                 <a class="cta-button secondary" href="{{ url('/dashboard') }}">Dashboard</a>
                             @else
